@@ -1,0 +1,53 @@
+name: Publish Bitora File Organizer Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (for example 0.2.0)"
+        required: true
+        default: "0.2.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  test-build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check Python syntax
+        run: python -m py_compile bitora_organizer.py
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build standalone Windows executable
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name BitoraFileOrganizer bitora_organizer.py
+
+      - name: Create release archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Copy-Item dist/BitoraFileOrganizer.exe release/
+          Compress-Archive -Path release/BitoraFileOrganizer.exe -DestinationPath BitoraFileOrganizer-windows-x64.zip -Force
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        shell: pwsh
+        run: |
+          $tag = "v$env:VERSION"
+          gh release create $tag BitoraFileOrganizer-windows-x64.zip --title "Bitora File Organizer $tag" --generate-notes
