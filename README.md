@@ -1,59 +1,95 @@
 # Bitora File Organizer
 
-A lightweight desktop utility for organizing files into folders based on their file extensions.
+**Version:** 0.2  
+**Status:** Experimental
 
-**Built with Python and Tkinter · Experimental project by [Bitora](https://github.com/Bitora-lab)**
+A lightweight desktop utility that sorts files in a selected folder into category folders based on file extensions. Built with Python and Tkinter.
 
-> Think. Build. Experiment.
+**An experiment by [Bitora](https://github.com/Bitora-lab)**  
+*Think. Build. Experiment.*
 
-## Overview
+## Features
 
-Bitora File Organizer is designed to make a cluttered folder easier to manage. It lets you select a target folder, preview the files that are going to be organized, and then run the organization process.
+- Select a folder through a graphical interface.
+- Preview the proposed file moves before execution.
+- Sort supported file types into categories: Images, Videos, Audio, Documents, Archives, Code, Installers, and Others.
+- Ask for confirmation before moving files.
+- Avoid replacing an existing file by choosing a numbered filename when a collision is detected.
+- Show a summary of moved files and encountered errors.
+- Skip hidden files and do not scan nested folders.
 
-The project is being developed as a practical technology experiment: build a useful tool, test it in a real environment, and document what works and what still needs improvement.
+## Requirements
 
-## Current capabilities
+- Python 3.10 or newer.
+- Tkinter, which is included with many Python installations. Some Linux distributions package it separately.
+- No third-party Python packages are required.
 
-- Select a folder to organize
-- Group files according to their extensions
-- Preview the planned organization before making changes
-- Protect against overwriting files with the same name
-- Display a summary report after the operation
+## Run
 
-## Project status
+1. Download or clone this repository.
+2. Open a terminal in the project folder.
+3. Run:
 
-**Experimental — under active preparation.**
+```bash
+python bitora_organizer.py
+```
 
-Version 0.2 was tested by the project owner on Windows, including a real file-transfer run. The preview in that test listed 88 files. This is a limited hands-on test, not a claim of exhaustive compatibility or bug-free operation.
+On Windows, if `python` is not recognized, try:
 
-The repository is being prepared for its first public source-code release. Source files and exact run instructions will be added after the release package has been reviewed.
+```powershell
+py bitora_organizer.py
+```
 
-## Technology
+## How to use
 
-- Python
-- Tkinter (graphical user interface)
+1. Click **انتخاب پوشه** and choose the folder to organize.
+2. Review the preview table and proposed categories.
+3. Click **اجرای مرتب‌سازی**.
+4. Read the confirmation prompt and continue only if the plan is correct.
+5. Review the completion summary.
 
-No third-party package requirements are documented here yet. Exact environment and launch instructions will be added with the reviewed source release.
+## File handling and safety
 
-## Safety and file handling
+- The application moves files; it does not copy them.
+- Only files directly inside the selected folder are considered.
+- Hidden files and subfolders are skipped.
+- Categories are determined by filename extensions, not by inspecting file contents.
+- Existing destination names are checked and a numbered suffix is selected to avoid ordinary name collisions.
+- The application has no undo feature. Back up important files and test with a disposable folder first.
+- Do not use it on critical folders until you have reviewed its behavior and accepted the limitations.
 
-Always review the preview before starting an operation. Back up important files before testing any file-management utility. Do not point the application at folders containing critical data until you understand the proposed changes.
+## Tests
 
-## How this project was made
+Run the standard-library unit tests from the repository root:
 
-Bitora uses an experiment-driven workflow:
+```bash
+python -m unittest discover -s tests -v
+```
 
-1. Define a practical file-management problem.
-2. Plan the application and its interface.
-3. Use AI assistance during parts of code generation and development.
-4. Review and refine the implementation.
-5. Test the application in a real Windows environment and record the observed results.
+The tests cover extension categorization, destination-name collision handling, and preview planning. They do not replace testing the graphical interface on each target operating system.
 
-AI assistance is part of the development process; it does not replace code review or real-world testing.
+## Verification notes
+
+- The source compiles successfully with Python's bytecode compiler.
+- The helper-function tests are included in this repository; run the command above to execute them locally.
+- The project owner previously reported a Windows test in which the preview listed 88 files and a real file-transfer operation completed. This is a limited hands-on test, not a claim of exhaustive compatibility or bug-free behavior.
+- The GUI has not been independently exercised in this publishing environment.
+
+## Current limitations
+
+- No undo or restore operation.
+- No recursive organization of subfolders.
+- No configurable categories or extension rules.
+- No dry-run export or operation log file.
+- No guarantee against a rare race condition if another process creates a same-named destination between the collision check and move.
+
+## Development transparency
+
+This project was developed through a practical workflow involving problem definition, interface planning, AI-assisted code generation, review, refinement, and hands-on testing by the project owner. AI assistance contributed to parts of development; it does not replace code review or validation on real systems.
 
 ## License
 
-This project is distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](LICENSE).
 
 ## About Bitora
 
