@@ -20,11 +20,11 @@ A lightweight desktop utility that sorts files in a selected folder into categor
 
 ## Requirements
 
-- Python 3.10 or newer.
+- Python 3.10 or newer for running from source.
 - Tkinter, which is included with many Python installations. Some Linux distributions package it separately.
-- No third-party Python packages are required.
+- No third-party Python packages are required to run from source.
 
-## Run
+## Run from source
 
 1. Download or clone this repository.
 2. Open a terminal in the project folder.
@@ -39,6 +39,12 @@ On Windows, if `python` is not recognized, try:
 ```powershell
 py bitora_organizer.py
 ```
+
+## Windows executable
+
+A standalone Windows x64 executable is built with PyInstaller through the GitHub Actions workflow at `.github/workflows/build-windows-exe.yml`.
+
+The build runs the unit tests and a Python syntax check before packaging the application. The resulting `BitoraFileOrganizer.exe` is uploaded as a workflow artifact. A successful build confirms that the packaging workflow completed; users should still test the executable on their own Windows systems.
 
 ## How to use
 
@@ -70,10 +76,10 @@ The tests cover extension categorization, destination-name collision handling, a
 
 ## Verification notes
 
-- The source compiles successfully with Python's bytecode compiler.
-- The helper-function tests are included in this repository; run the command above to execute them locally.
-- The project owner previously reported a Windows test in which the preview listed 88 files and a real file-transfer operation completed. This is a limited hands-on test, not a claim of exhaustive compatibility or bug-free behavior.
-- The GUI has not been independently exercised in this publishing environment.
+- The Windows GitHub Actions build completed successfully, including the unit-test and syntax-check steps, and produced the standalone executable.
+- The project owner confirmed that the graphical interface opens on Windows, the executable runs, and the file-organization operation works in their test.
+- Earlier hands-on testing by the project owner included a preview of 88 files and a completed real file-transfer operation.
+- These are limited project-owner tests, not exhaustive compatibility testing or a guarantee that the application is bug-free.
 
 ## Current limitations
 
