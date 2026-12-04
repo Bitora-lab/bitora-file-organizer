@@ -1,0 +1,49 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "bitora_organizer.py"
+      - "tests/**"
+      - ".github/workflows/build-windows-exe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check Python syntax
+        run: python -m py_compile bitora_organizer.py
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build standalone Windows executable
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name BitoraFileOrganizer bitora_organizer.py
+
+      - name: Verify executable exists
+        run: if (!(Test-Path "dist/BitoraFileOrganizer.exe")) { throw "EXE was not created." }
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: BitoraFileOrganizer-windows
+          path: dist/BitoraFileOrganizer.exe
+          if-no-files-found: error
+          retention-days: 30
